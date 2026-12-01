@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Discord.HttpClients" Version="11.0.190" />
+        <PackageReference Include="Soenneker.Discord.HttpClients" Version="11.0.191" />
         <PackageReference Include="Soenneker.Discord.OpenApiClient" Version="11.0.114" />
     </ItemGroup>
 </Project>
