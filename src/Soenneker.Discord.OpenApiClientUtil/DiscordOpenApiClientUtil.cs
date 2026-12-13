@@ -20,9 +20,10 @@ public sealed class DiscordOpenApiClientUtil : IDiscordOpenApiClientUtil
 
     public DiscordOpenApiClientUtil(IDiscordOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<DiscordOpenApiClient>(async token =>
+        _client = new AsyncSingleton<DiscordOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IDiscordOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
