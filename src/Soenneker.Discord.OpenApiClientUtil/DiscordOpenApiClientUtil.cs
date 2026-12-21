@@ -16,6 +16,7 @@ namespace Soenneker.Discord.OpenApiClientUtil;
 ///<inheritdoc cref="IDiscordOpenApiClientUtil"/>
 public sealed class DiscordOpenApiClientUtil : IDiscordOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<DiscordOpenApiClient> _client;
 
     public DiscordOpenApiClientUtil(IDiscordOpenApiHttpClient httpClientUtil, IConfiguration configuration)
@@ -25,7 +26,7 @@ public sealed class DiscordOpenApiClientUtil : IDiscordOpenApiClientUtil
             var clientProvider = (IDiscordOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new DiscordOpenApiClient(requestAdapter);
         });
